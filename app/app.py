@@ -2,11 +2,6 @@ import streamlit as st
 import duckdb
 import pandas as pd
 import plotly.express as px
-import plotly.express as px
-import plotly.graph_objects as go
-from plotly.subplots import make_subplots
-from IPython.display import display, HTML
-import plotly.express as px
 import plotly.graph_objects as go
 
 con=duckdb.connect()
