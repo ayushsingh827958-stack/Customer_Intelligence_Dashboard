@@ -693,7 +693,7 @@
     "from plotly.subplots import make_subplots\n",
     "from IPython.display import display, HTML\n",
     "\n",
-    "# file_path=r\"D:\\fashion_customer_intelligence\\data\\Gold(business metrics)\\gold_customer_rfm.parquet\"\n",
+    "# file_path=r\"\gold_customer_rfm.parquet\"\n",
     "con=duckdb.connect()\n",
     "rfm=con.execute(\"\"\"\n",
     "   select * from read_parquet('D:/fashion_customer_intelligence/reports/gold_customer_rfm.parquet');\n",
