@@ -3,11 +3,14 @@ import duckdb
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+from pathlib import Path
 
+BASE_DIR=Path(__file__).resolve().parent
+DATA_PATH=BASE_DIR/"gold_customer_rfm.parquet"
 con=duckdb.connect()
-rfm=con.execute("""
-   select * from read_parquet('gold_customer_rfm.parquet') ;
-""").df()
+rfm=con.execute("select * from read_parquet(?)",
+                [str(DATA_PATH)]
+).df()
 
 
 SEGMENT_COLORS={
@@ -19,8 +22,8 @@ SEGMENT_COLORS={
     "highest spending":"#64748B",
     "others":"#F59E0B"
 }
-BG="#F7F8FC"
-TEXT="#172033"
+BG="#E19EA6"
+TEXT="#332117"
 
 
 segment_summary = (
@@ -121,11 +124,11 @@ fig2.update_layout(
     yaxis_title="",
     paper_bgcolor=BG,
     plot_bgcolor=BG,
-    font=dict(family="Arial", color=TEXT),
+    font=dict(family="Black", color=TEXT),
     height=480,
     showlegend=False,
     margin=dict(t=80, b=55, l=30, r=80),
-    xaxis=dict(showgrid=True, gridcolor="#E5E7EB")
+    xaxis=dict(showgrid=True, gridcolor="#0000")
 )
 
 
@@ -138,38 +141,27 @@ top_segment = (
     .iloc[0]["customer_segment"]
 )
 
-# Dashboard heading and KPI cards
-dashboard_html = f"""
+# dashboard metrics
+st.title("Customer Intelligence")
+st.caption("Retail Analytics | RFM Segmentation Overview")
 
-<div style="font-family:Arial;background:#F7F8FC;padding:25px;border-radius:15px;color:#172033">
+col1, col2, col3, col4 = st.columns(4)
 
-    <h1 style="margin-bottom:5px">Customer Intelligence</h1>
-    <p style="color:#64748B;margin-top:0">
-        Retail Analytics | RFM Segmentation Overview
-    </p>
+with col1:
+    st.metric("Total Customers", f"{total_customers:,.0f}")
 
-    <div style="display:flex;gap:15px;margin:25px 0">
+with col2:
+    st.metric("Total Revenue", f"{total_revenue:,.2f}")
 
-        <div style="background:white;padding:22px;border-radius:12px;flex:1">
-            <p style="color:#64748B">Total Customers</p>
-            <h2>{total_customers:,.0f}</h2>
-        </div>
+with col3:
+    st.metric("Customer Segments", f"{total_segments}")
 
-        <div style="background:white;padding:22px;border-radius:12px;flex:1">
-            <p style="color:#64748B">Total Revenue</p>
-            <h2>{total_revenue:,.2f}</h2>
-        </div>
+with col4:
+    st.metric("Top Revenue Segment", top_segment)
 
-        <div style="background:white;padding:22px;border-radius:12px;flex:1">
-            <p style="color:#64748B">Customer Segments</p>
-            <h2>{total_segments}</h2>
-        </div>
-
-        <div style="background:white;padding:22px;border-radius:12px;flex:1">
-            <p style="color:#64748B">Top Revenue Segment</p>
-            <h2 style="font-size:19px">{top_segment}</h2>
-        </div>
-"""
-st.markdown(dashboard_html, unsafe_allow_html=True)
+st.divider()
+# st.write(len(dashboard_html))
+# st.markdown(dashboard_html, unsafe_allow_html=True)
 st.plotly_chart(fig1, use_container_width=True)
 st.plotly_chart(fig2, use_container_width=True)
+# python -m streamlit run app/app.py
