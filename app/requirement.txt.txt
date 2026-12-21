@@ -1,5 +1,4 @@
-in this report i import 4 library
-1.Streamlit
-2.duckdb
-3.pandas
-4.plotly
+streamlit
+duckdb
+pandas
+plotly
