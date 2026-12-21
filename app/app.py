@@ -696,7 +696,7 @@
     "# file_path=r\"\gold_customer_rfm.parquet\"\n",
     "con=duckdb.connect()\n",
     "rfm=con.execute(\"\"\"\n",
-    "   select * from read_parquet('D:/fashion_customer_intelligence/reports/gold_customer_rfm.parquet');\n",
+    "   select * from read_parquet('gold_customer_rfm.parquet');\n",
     "\"\"\").df()\n",
     "\n",
     "SEGMENT_COLORS={\n",
