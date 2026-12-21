@@ -6,12 +6,12 @@ import plotly.express as px
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 from IPython.display import display, HTML
-
-
+import plotly.express as px
+import plotly.graph_objects as go
 
 con=duckdb.connect()
-con.execute("""
-   select * from read_parquet('D:/fashion_customer_intelligence/gold_customer_rfm.parquet') ;
+rfm=con.execute("""
+   select * from read_parquet('gold_customer_rfm.parquet') ;
 """).df()
 
 
@@ -145,6 +145,7 @@ top_segment = (
 
 # Dashboard heading and KPI cards
 dashboard_html = f"""
+
 <div style="font-family:Arial;background:#F7F8FC;padding:25px;border-radius:15px;color:#172033">
 
     <h1 style="margin-bottom:5px">Customer Intelligence</h1>
@@ -173,3 +174,7 @@ dashboard_html = f"""
             <p style="color:#64748B">Top Revenue Segment</p>
             <h2 style="font-size:19px">{top_segment}</h2>
         </div>
+"""
+st.markdown(dashboard_html, unsafe_allow_html=True)
+st.plotly_chart(fig1, use_container_width=True)
+st.plotly_chart(fig2, use_container_width=True)
