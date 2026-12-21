@@ -94,7 +94,7 @@
            "#94A3B8"
           ]
          },
-         "showlegend": true,
+         "showlegend": True,
          "textinfo": "percent",
          "type": "pie",
          "values": {
@@ -115,7 +115,7 @@
           ]
          },
          "orientation": "h",
-         "showlegend": false,
+         "showlegend": False,
          "text": [
           "0.5%",
           "2.5%",
@@ -150,7 +150,7 @@
           "font": {
            "size": 16
           },
-          "showarrow": false,
+          "showarrow": False,
           "text": "Customer Distribution",
           "x": 0.2125,
           "xanchor": "center",
@@ -163,7 +163,7 @@
           "font": {
            "size": 16
           },
-          "showarrow": false,
+          "showarrow": False,
           "text": "Revenue Contribution",
           "x": 0.7875,
           "xanchor": "center",
